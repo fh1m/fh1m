@@ -9,7 +9,7 @@
 
 **Autonomy engineer.** Machines that perceive, reason, and act — built to still operate after everyone who could check on them has gone home.
 
-Dhaka, Bangladesh · [fh1m.github.io](https://fh1m.github.io)
+Dhaka, Bangladesh · [fh1m.me](https://fh1m.me/)
 
 </div>
 
@@ -25,6 +25,8 @@ Dhaka, Bangladesh · [fh1m.github.io](https://fh1m.github.io)
 <br/>
 
 I learned in the wrong order: first the thing that leaves the ground, where a mistake is instant and expensive, then things that drive, then things that swim. Water was the hardest teacher. It never argues and never waits for a patch; it just stops returning what you expected, and you work out alone whether the sensor lied or the world changed.
+
+**Mongla went from the bench to the pool.** On 18 December 2026, our independent AUV completed five untethered runs of the video route. My ROS 2 mission runner sent the intent; Rakibul Islam’s SROT board and Hengla firmware held depth and heading. Team Compasless [submitted the film for SAUVC 2027 pre-qualification](https://github.com/fh1m/mongla_ws/releases/tag/sauvc-2027-prequal). [Watch the run and read what changed at the pool](https://fh1m.me/notes/mongla-water-tests/). The film demonstrates the control path, not vision-guided navigation or qualification.
 
 ### Receipts
 
@@ -55,7 +57,7 @@ I learned in the wrong order: first the thing that leaves the ground, where a mi
     </tr>
     <tr>
       <td><strong><a href="https://github.com/fh1m/mongla_ws">Mongla</a></strong></td>
-      <td>An autonomy stack for underwater vehicles where every number carries the measurement that produced it.</td>
+      <td>Independent ROS 2 autonomy stack. The timed control path has run untethered in water; the dated <a href="https://fh1m.me/notes/mongla-water-tests/">pool record</a> separates it from bench, replay and position-control work.</td>
     </tr>
     <tr>
       <td><strong><a href="https://github.com/fh1m/Dristy">Dristy</a></strong></td>
