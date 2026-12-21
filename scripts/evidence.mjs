@@ -54,7 +54,7 @@ function isTestSource(path) {
   );
 }
 const pinned = [
-  { name: "fh1m/mongla_ws", label: "mongla_ws", featuredTest: "src/mongla_control/test/test_actuation_model.py", workflows: ["ros.yml", "repository-integrity.yml"] },
+  { name: "Compasless/arati_ws", label: "arati_ws", featuredTest: "src/arati_control/test/test_actuation_model.py", workflows: ["ros.yml", "repository-integrity.yml"] },
   { name: "fh1m/Dristy", label: "Dristy", featuredTest: "dristy/dristy-py/tests/test_protocol_wire.py", workflows: [] },
 ];
 async function inspectRepo(project) {
@@ -111,7 +111,7 @@ const testRepoCount=inventory.filter(r=>(r.tests??0)>0).length;
 const workflowRepoCount=inventory.filter(r=>(r.workflows??0)>0).length;
 const count=n=>`${n}${unknownTrees?"+":""}`;
 const threads=[
-  {label:"WATER",title:"mongla_ws",repos:["mongla_ws"],
+  {label:"WATER",title:"arati_ws",repos:["Compasless/arati_ws"],
     summary:"Underwater autonomy, localization, control and ROS 2"},
   {label:"PERCEPTION",title:"Dristy",repos:["Dristy"],
     summary:"K210 camera firmware and host-side vision tools"},
@@ -201,7 +201,7 @@ const accountReport=[
   "## Engineering threads",
   ""
 ];
-for(const th of threads)accountReport.push(`- **${th.label}** — ${th.repos.map(n=>`[${n}](https://github.com/${USER}/${n})`).join(" · ")}: ${th.summary}`);
+for(const th of threads)accountReport.push(`- **${th.label}** — ${th.repos.map(n=>`[${n.split("/").pop()}](https://github.com/${n.includes("/")?n:`${USER}/${n}`})`).join(" · ")}: ${th.summary}`);
 accountReport.push(
   "",
   "## Complete repository atlas",

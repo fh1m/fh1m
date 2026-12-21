@@ -26,7 +26,7 @@ Dhaka, Bangladesh · [fh1m.me](https://fh1m.me/)
 
 I learned in the wrong order: first the thing that leaves the ground, where a mistake is instant and expensive, then things that drive, then things that swim. Water was the hardest teacher. It never argues and never waits for a patch; it just stops returning what you expected, and you work out alone whether the sensor lied or the world changed.
 
-**Mongla went from the bench to the pool.** On 18 December 2026, our independent AUV completed five untethered runs of the video route. My ROS 2 mission runner sent the intent; Rakibul Islam’s SROT board and Hengla firmware held depth and heading. Team Compasless [submitted the film for SAUVC 2027 pre-qualification](https://github.com/fh1m/mongla_ws/releases/tag/sauvc-2027-prequal). [Watch the run and read what changed at the pool](https://fh1m.me/notes/mongla-water-tests/). The film demonstrates the control path, not vision-guided navigation or qualification.
+**Arati went from the bench to the pool.** Arati is a [Compasless](https://github.com/Compasless) project, named for Arati of Satyajit Ray's *Mahanagar* ([why Arati](https://compasless.github.io/arati_ws/why-arati.html)). On 18 December 2026, our independent AUV completed five untethered runs of the video route. My ROS 2 mission runner sent the intent; Rakibul Islam’s SROT board and Hengla firmware held depth and heading. Team Compasless [submitted the film for SAUVC 2027 pre-qualification](https://github.com/Compasless/arati_ws/releases/tag/sauvc-2027-prequal). [Watch the run and read what changed at the pool](https://fh1m.me/notes/arati-water-tests/). The film demonstrates the control path, not vision-guided navigation or qualification.
 
 ### Receipts
 
@@ -56,8 +56,8 @@ I learned in the wrong order: first the thing that leaves the ground, where a mi
       <td>Former Engineering Team Lead for RoboSub 2026; previously led the vision sub-team. I left BRAC University and Duburi in August 2026. The team placed 8th of 58 in 2025 and 2026; I co-authored both Technical Design Reports.</td>
     </tr>
     <tr>
-      <td><strong><a href="https://github.com/fh1m/mongla_ws">Mongla</a></strong></td>
-      <td>Independent ROS 2 autonomy stack. The timed control path has run untethered in water; the dated <a href="https://fh1m.me/notes/mongla-water-tests/">pool record</a> separates it from bench, replay and position-control work.</td>
+      <td><strong><a href="https://github.com/Compasless/arati_ws">Arati</a></strong></td>
+      <td>Independent ROS 2 autonomy stack. The timed control path has run untethered in water; the dated <a href="https://fh1m.me/notes/arati-water-tests/">pool record</a> separates it from bench, replay and position-control work.</td>
     </tr>
     <tr>
       <td><strong><a href="https://github.com/fh1m/Dristy">Dristy</a></strong></td>
