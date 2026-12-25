@@ -1,5 +1,6 @@
 // A daily, inspectable account of changes and checks, not a score for competence.
 // All data is public. A passing CI run is not evidence of successful field trials.
+import { ask } from "./ask.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const USER = "fh1m";
@@ -15,9 +16,7 @@ const headers = {
 async function github(path, params = {}) {
   const url = new URL(`https://api.github.com${path}`);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
-  const response = await fetch(url, { headers });
-  if (!response.ok) throw new Error(`GitHub ${response.status}: ${url.pathname} / ${await response.text()}`);
-  return response.json();
+  return ask(url, headers);
 }
 
 const commitQuery = `author:${USER} author-date:>=${since}`;

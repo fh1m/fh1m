@@ -2,13 +2,12 @@
 // profile README. Runs daily in CI next to the snake, so it never goes stale.
 // Public data only (GitHub commit search). Docs-only and README commits are left out.
 import { writeFileSync, mkdirSync } from "node:fs";
+import { ask } from "./ask.mjs";
 
 const USER = "fh1m";
 const token = process.env.GITHUB_TOKEN;
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "fh1m-ledger", ...(token ? { Authorization: `Bearer ${token}` } : {}) };
-const res = await fetch(`https://api.github.com/search/commits?q=author:${USER}&sort=author-date&order=desc&per_page=100`, { headers });
-if (!res.ok) throw new Error(`search failed: ${res.status}`);
-const { items } = await res.json();
+const { items } = await ask(`https://api.github.com/search/commits?q=author:${USER}&sort=author-date&order=desc&per_page=100`, headers);
 
 const skip = /^(readme|docs?\b|docs?\(|docs?:|chore|merge|wip|smol|cleanup|update readme|initial commit)/i;
 const seen = new Set();
@@ -22,8 +21,8 @@ for (const it of items) {
 }
 // the real 30-day count, not capped by the page size
 const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-const recent = await (await fetch(`https://api.github.com/search/commits?q=author:${USER}+author-date:>=${since}&per_page=100`, { headers })).json();
-const days30 = recent.total_count ?? 0;
+const recent = await ask(`https://api.github.com/search/commits?q=author:${USER}+author-date:>=${since}&per_page=100`, headers);
+const days30 = recent.total_count; // no answer stops the job. It never becomes a nought on the profile
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
